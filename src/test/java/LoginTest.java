@@ -20,4 +20,28 @@ public class LoginTest {
                 "Products");
         browser.quit();
     }
+
+    @Test
+    public void incorrectLogin() {
+        WebDriver browser = new ChromeDriver();
+        browser.get("https://www.saucedemo.com/");
+        browser.findElement(By.xpath("//input[@id='user-name']")).sendKeys("Standard_user");
+        browser.findElement(By.cssSelector("#password")).sendKeys("secret_sauce");
+        browser.findElement(By.cssSelector("#login-button")).click();
+        boolean IsErrorDisplayed = browser.findElement(By.xpath("//h3[text()='Epic sadface: Username and password do not match any user in this service']")).isDisplayed();
+        assertTrue(IsErrorDisplayed);
+        browser.quit();
+    }
+
+    @Test
+    public void noPassword() {
+        WebDriver browser = new ChromeDriver();
+        browser.get("https://www.saucedemo.com/");
+        browser.findElement(By.xpath("//input[@id='user-name']")).sendKeys("Standard_user");
+        browser.findElement(By.cssSelector("#password")).sendKeys("");
+        browser.findElement(By.cssSelector("#login-button")).click();
+        boolean IsErrorDisplayed = browser.findElement(By.xpath("//h3[text()='Epic sadface: Password is required']")).isDisplayed();
+        assertTrue(IsErrorDisplayed);
+        browser.quit();
+    }
 }
