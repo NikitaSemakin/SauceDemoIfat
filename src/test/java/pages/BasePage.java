@@ -7,6 +7,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 
 public class BasePage {
+    public static final String DATA_TEST = "//*[@data-test='%s']";
     public static final String BASE_URL = "https://www.saucedemo.com/";
     private final By pageName = By.xpath("//span[@data-test='title']");
 
