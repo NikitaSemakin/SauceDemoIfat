@@ -2,25 +2,22 @@ package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class ProductsPage extends BasePage {
     private final static String ADD_TO_CART = "//*[text()='%s']//ancestor::" +
             "div[@class='inventory_item']//child::*[text()='Add to cart']";
-    private final By pageName = By.xpath(String.format(DATA_TEST, "title"));
-    private final By counter = By.xpath(String.format(DATA_TEST, "shopping-cart-badge"));
-    private final By cartLink = By.xpath(String.format(DATA_TEST, "shopping-cart-link"));
-    private final By addToCartBnt = By.xpath("//*[text()='Add to cart']");
+    private final By counter = By.xpath(DATA_TEST.formatted("shopping-cart-badge"));
+    private final By cartLink = By.xpath(DATA_TEST.formatted("shopping-cart-link"));
+    private final By addToCartBnt = By.xpath(TEXT_LOCATOR.formatted("Add to cart"));
 
     public ProductsPage(WebDriver driver) {
         super(driver);
     }
 
-    public String getNamePage() {
-        return driver.findElement(pageName).getText();
-    }
-
     public void addToCart(final String goodsName) {
         By goods = By.xpath(ADD_TO_CART.formatted(goodsName));
+        wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(goods));
         driver.findElement(goods).click();
     }
 
