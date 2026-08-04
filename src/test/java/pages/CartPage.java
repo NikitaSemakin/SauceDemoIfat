@@ -8,13 +8,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CartPage extends BasePage {
+    private final By inventoryItemName = By.cssSelector(".inventory_item_name");
     public CartPage(WebDriver driver) {
         super(driver);
     }
 
     public ArrayList<String> getProductsNames() {
-        wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.cssSelector(".inventory_item_name")));
-        List<WebElement> allProductsNames = driver.findElements(By.cssSelector(".inventory_item_name"));
+        wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(inventoryItemName));
+        List<WebElement> allProductsNames = driver.findElements(inventoryItemName);
         ArrayList<String> names = new ArrayList<>();
         for (WebElement productBlock : allProductsNames) {
             names.add(productBlock.getText());
