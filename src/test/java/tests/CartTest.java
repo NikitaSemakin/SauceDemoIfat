@@ -1,5 +1,6 @@
 package tests;
 
+import io.qameta.allure.Step;
 import org.testng.annotations.Test;
 import user.UserFactory;
 import java.util.List;
@@ -14,6 +15,7 @@ public class CartTest extends BaseTest {
                     "Sauce Labs Bike Light",
                     "Sauce Labs Fleece Jacket");
 
+    @Step("Проверяем добавления товаров в корзину")
     @Test
     public void checkGoodsAdded() {
         System.out.println("CartTest.checkGoodsAdded running in thread: " + Thread.currentThread().getId());
