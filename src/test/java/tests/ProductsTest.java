@@ -1,5 +1,6 @@
 package tests;
 
+import io.qameta.allure.Step;
 import org.testng.annotations.Test;
 import java.util.List;
 import static enums.TitleNaming.PRODUCTS;
@@ -11,7 +12,9 @@ public class ProductsTest extends BaseTest {
             List.of("Sauce Labs Bolt T-Shirt",
                     "Sauce Labs Bike Light",
                     "Sauce Labs Fleece Jacket");
-    @Test
+
+    @Step("Проверка добавления товаров в корзину и отображения счетчика")
+    @Test()
     public void checkGoodsAdded() {
         System.out.println("ProductsTest.checkGoodsAdded running in thread: " + Thread.currentThread().getId());
         loginPage.open();

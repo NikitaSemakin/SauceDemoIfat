@@ -1,5 +1,6 @@
 package pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -24,6 +25,7 @@ public class BasePage {
         return driver.findElement(pageName).isDisplayed();
     }
 
+    @Step("Получаем название страницы")
     public String getNamePage() {
         return driver.findElement(pageName).getText();
     }
