@@ -10,6 +10,7 @@ import org.openqa.selenium.firefox.FirefoxDriver;
 import org.testng.ITestContext;
 import org.testng.annotations.*;
 import pages.CartPage;
+import pages.CheckoutPage;
 import pages.LoginPage;
 import pages.ProductsPage;
 import utils.TestListener;
@@ -21,6 +22,7 @@ public class BaseTest {
     LoginPage loginPage;
     ProductsPage productsPage;
     CartPage cartPage;
+    CheckoutPage checkoutPage;
 
     @Parameters({"browser"})
     @BeforeMethod
@@ -30,7 +32,7 @@ public class BaseTest {
             ChromeOptions options = new ChromeOptions();
             options.addArguments("--incognito");
             options.addArguments("start-maximized");
-            options.addArguments("headless");
+            //options.addArguments("headless");
             driver = new ChromeDriver(options);
         } else if (browser.equalsIgnoreCase("firefox")) {
             WebDriverManager.firefoxdriver().setup();
@@ -41,11 +43,12 @@ public class BaseTest {
         loginPage = new LoginPage(driver);
         productsPage = new ProductsPage(driver);
         cartPage = new CartPage(driver);
+        checkoutPage = new CheckoutPage(driver);
     }
 
-    @Step("Закрытие браузера")
+    /*@Step("Закрытие браузера")
     @AfterMethod
     public void close(){
         driver.quit();
-    }
+    }*/
 }

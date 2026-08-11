@@ -23,7 +23,6 @@ public class LoginTest extends BaseTest {
     @Description("Проверка корректной авторизации")
     public void correctLogin() {
         System.out.println("LoginTest.correctLogin running in thread: " + Thread.currentThread().getId());
-
         loginPage.open();
         loginPage.login(withAdminPermission());
         boolean titleDisplayed = productsPage.pageIsOpen();

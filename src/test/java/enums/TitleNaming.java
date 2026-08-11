@@ -10,5 +10,6 @@ public enum TitleNaming {
     CART("Your Cart"),
     CHECKOUT("Checkout: Your Information");
 
+
     private final String displayName;
 }

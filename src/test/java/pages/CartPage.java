@@ -9,6 +9,8 @@ import java.util.List;
 
 public class CartPage extends BasePage {
     private final By inventoryItemName = By.cssSelector(".inventory_item_name");
+    private final By checkoutButton = By.xpath(DATA_TEST.formatted("checkout"));
+
     public CartPage(WebDriver driver) {
         super(driver);
     }
@@ -21,5 +23,9 @@ public class CartPage extends BasePage {
             names.add(productBlock.getText());
         }
         return names;
+    }
+
+    public void clickCheckout() {
+        wait.until(ExpectedConditions.elementToBeClickable(checkoutButton)).click();
     }
 }
