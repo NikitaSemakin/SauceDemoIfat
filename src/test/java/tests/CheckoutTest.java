@@ -31,5 +31,7 @@ public class CheckoutTest extends BaseTest {
         assertEquals(checkoutPage.getNamePage(), CHECKOUT.getDisplayName(),
                 "Name of the page doesn't correspond to the expected");
         checkoutPage.checkout(validData());
+        assertEquals(overviewPage.getNamePage(), OVERVIEW.getDisplayName(),
+                "Name of the page doesn't correspond to the expected");
     }
 }

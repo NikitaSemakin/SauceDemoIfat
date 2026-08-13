@@ -13,5 +13,4 @@ public class CheckoutData {
         this.lastName = lastName;
         this.postalCode = postalCode;
     }
-
 }
