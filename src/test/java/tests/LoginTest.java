@@ -1,5 +1,7 @@
 package tests;
 
+import io.qameta.allure.*;
+import jdk.jfr.Description;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import user.User;
@@ -9,8 +11,16 @@ import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
 import static user.UserFactory.withAdminPermission;
 
+@Epic("Интернет-магазин")
+@Feature("Авторизация")
+@Owner("Semakin Nikita stokaan@gmail.com")
 public class LoginTest extends BaseTest {
+    @Story("Корректная авторизация")
     @Test
+    @Severity(SeverityLevel.BLOCKER)
+    @TmsLink("SauceDemoIfat")
+    @Issue("djsjsjj")
+    @Description("Проверка корректной авторизации")
     public void correctLogin() {
         System.out.println("LoginTest.correctLogin running in thread: " + Thread.currentThread().getId());
         loginPage.open();
@@ -33,6 +43,7 @@ public class LoginTest extends BaseTest {
         };
     }
 
+    @Story("Некорректная авторизация")
     @Test(priority = 2, dataProvider = "loginData")
     public void incorrectLogin(User user, String errorMsg) {
         System.out.println("LoginTest.incorrectLogin running in thread: " + Thread.currentThread().getId());
