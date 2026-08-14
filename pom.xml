@@ -18,6 +18,7 @@
         <aspectjweaver.version>1.9.25.1</aspectjweaver.version>
         <allure-testng.version>2.29.1</allure-testng.version>
         <lombok.version>1.18.46</lombok.version>
+        <postgresql.version>42.7.13</postgresql.version>
     </properties>
 
     <dependencies>
@@ -61,7 +62,7 @@
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
-            <version>42.7.13</version>
+            <version>${postgresql.version}</version>
         </dependency>
 
     </dependencies>
